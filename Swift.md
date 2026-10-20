@@ -36,6 +36,7 @@
   - [Generate Public Interface](#generate-public-interface)
   - [Raw identifiers](#raw-identifiers)
   - [Mangled names](#mangled-names)
+  - [Compiling a Swift File to an Executable](#compiling-a-swift-file-to-an-executable)
 
 This page contains contents that are mostly about the language itself or the
 compiler. It also contains a few concepts like delegates that at the moment
@@ -635,6 +636,33 @@ func bar() -> Bar {
 struct Bar {}
 ```
 
+DocC offers support for various types of elements such as tables, notes,
+and asides _[[source](https://www.swift.org/documentation/docc/other-formatting-options)]_.
+
+Supported asides:
+
+```Swift
+/// > Note:
+/// > Hello
+func foo() {}
+
+/// > Important:
+/// > Hello
+func foo() {}
+
+/// > Warning:
+/// > Hello
+func foo() {}
+
+/// > Tip:
+/// > Hello
+func foo() {}
+
+/// > Experiment:
+/// > Hello
+func foo() {}
+```
+
 ## Non-breaking Space
 
 A narrow non-breaking space, `\u{202F}`, is not equal to a normal space.
@@ -822,3 +850,23 @@ swift demangle ss5ClockPsE7measurey8DurationQzyyYaKXEYaKF
 # $ss5ClockPsE7measurey8DurationQzyyYaKXEYaKF ---> 
 #   (extension in Swift):Swift.Clock.measure(() async throws -> ()) async throws -> A.Duration
 ```
+
+## Compiling a Swift File to an Executable
+
+A single Swift file can be compiled into a standalone binary with `swiftc`.
+`-O` turns on optimizations and `-o` names the output. The result is already
+executable, so there's no need for `chmod +x`.
+
+```bash
+swiftc -O count-files.swift -o count-files
+./count-files
+```
+
+A single-file program can use top-level code, so it doesn't need `main.swift`
+or `@main`.
+
+The alternative is running the file as a script with a
+`#!/usr/bin/env swift` shebang. That works without a build step, but Swift
+compiles the file on every run, which takes roughly 0.5–2 seconds. A compiled
+binary starts in milliseconds, which matters for things like Cursor hooks that
+run after every edit. The trade-off is recompiling after each source change.

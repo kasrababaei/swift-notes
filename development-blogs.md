@@ -18,6 +18,9 @@ Here's a list of development blogs:
 - [Wendy](https://wendy.dev/)
 - [WWDCNotes (excellent for finding deleted WWDC sessions/videos)](https://wwdcnotes.com/documentation/missingnotes/)
 - [SlidesCodeHighlighter](https://romannurik.github.io/SlidesCodeHighlighter/)
+- [Swift Algorithm Club](https://github.com/kodecocodes/swift-algorithm-club)
+- [MVC, MVP, MVVM, VIPER Which Ones Matter for SwiftUI?](https://www.swiftyplace.com/blog/architecture-comparison-swiftui)
+- [Building scalable backend apps in Swift](https://theswiftdev.com/building-scalable-backend-apps-in-swift/)
 
 ## User Retention
 

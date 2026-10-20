@@ -1,6 +1,9 @@
 # AI
 
-A collection of my findings about using AI in programming
+A collection of my findings about using AI in programming.
+Agents are most effective in environments with strict boundaries
+and predictable structure⁠(opens in a new window), so we built
+the application around a rigid architectural model.
 
 ## Adding Cursor to Xcode
 
